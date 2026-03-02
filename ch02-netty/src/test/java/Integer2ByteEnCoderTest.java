@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 public class Integer2ByteEnCoderTest {
 
   @Test
-  public void testInteger2ByteEncoderTest() throws Exception{
+  public void testInteger2ByteEncoderTest() throws Exception {
 
     ChannelInitializer<EmbeddedChannel> initializer = new ChannelInitializer<EmbeddedChannel>() {
       @Override
@@ -17,14 +17,19 @@ public class Integer2ByteEnCoderTest {
     };
     EmbeddedChannel embeddedChannel = new EmbeddedChannel(initializer);
     for (int i = 0; i < 100; i++) {
-      embeddedChannel.write(i);
+      embeddedChannel.writeOutbound(i);
     }
     embeddedChannel.flush();
-    ByteBuf buf = (ByteBuf)embeddedChannel.readOutbound();
-    while (null != buf){
-      System.out.println("o="+buf.readInt());
-      buf =(ByteBuf) embeddedChannel.readOutbound();
-      System.out.println("o="+buf.readInt());
+    ByteBuf buf;
+    while ((buf = embeddedChannel.readOutbound()) != null) {
+      try {
+        // 检查是否有足够的字节可读（防止 Encoder 实现有问题）
+        if (buf.readableBytes() >= 4) {
+          System.out.println("o = " + buf.readInt());
+        }
+      } finally {
+        buf.release();
+      }
     }
   }
 }

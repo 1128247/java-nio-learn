@@ -8,20 +8,13 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/ch01-nio" />
             <option value="$PROJECT_DIR$/ch02-netty" />
             <option value="$PROJECT_DIR$/ch03-ImSystem" />
           </set>
         </option>
       </GradleProjectSettings>
-      <GradleProjectSettings>
-        <option name="externalProjectPath" value="$PROJECT_DIR$/ch01-nio" />
-        <option name="gradleHome" value="" />
-        <option name="modules">
-          <set>
-            <option value="$PROJECT_DIR$/ch01-nio" />
-          </set>
-        </option>
-      </GradleProjectSettings>
     </option>
+    <option name="offlineMode" value="true" />
   </component>
 </project>
