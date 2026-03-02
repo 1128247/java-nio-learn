@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.main;
+option java_package="com.main";
+option java_outer_classname="MsgProtos";
+
+message Msg{
+  uint32 id = 1;
+  string content = 2;
+}
