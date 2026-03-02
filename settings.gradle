@@ -1,0 +1,3 @@
+rootProject.name = 'java-netty-learn'
+include 'ch02-netty'
+include 'ch03-ImSystem'
