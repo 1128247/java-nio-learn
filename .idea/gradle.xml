@@ -12,6 +12,7 @@
             <option value="$PROJECT_DIR$/ch01-nio" />
             <option value="$PROJECT_DIR$/ch02-netty" />
             <option value="$PROJECT_DIR$/ch03-ImSystem" />
+            <option value="$PROJECT_DIR$/ch04-proxy" />
           </set>
         </option>
       </GradleProjectSettings>
